@@ -1,0 +1,17 @@
+{
+  "name": "自定義番茄鐘",
+  "short_name": "番茄鐘",
+  "description": "可自訂流程、鬧鐘與鈴聲的番茄鐘網頁版。",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f7f9fc",
+  "theme_color": "#e63946",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

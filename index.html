@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#e63946" />
+  <title>自定義番茄鐘｜網頁版</title>
+  <link rel="icon" href="./icon.svg" type="image/svg+xml" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="hero">
+      <div>
+        <p class="eyebrow">Pomodoro Web App</p>
+        <h1>自定義番茄鐘</h1>
+        <p class="subtitle">從 Python Tkinter 重製成可部署到 GitHub Pages 的網頁版。</p>
+      </div>
+      <div class="hero-actions">
+        <button class="ghost-btn" id="exportDataBtn" type="button">匯出資料</button>
+        <label class="ghost-btn file-label" for="importDataInput">匯入資料</label>
+        <input id="importDataInput" class="hidden-input" type="file" accept="application/json,.json" />
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="timer-card card">
+        <div class="status-row">
+          <span id="groupTitle" class="pill">目前組別：—</span>
+          <span id="modePill" class="pill soft">倒數計時</span>
+        </div>
+
+        <h2 id="itemName">請加入項目</h2>
+        <div id="timeDisplay" class="time-display" aria-live="polite">00:00</div>
+
+        <div class="timer-controls">
+          <button id="startPauseBtn" class="primary-btn" type="button">開始</button>
+          <button id="resetBtn" class="secondary-btn" type="button">重置</button>
+          <button id="prevBtn" class="secondary-btn" type="button">上一個</button>
+          <button id="nextBtn" class="secondary-btn" type="button">下一個</button>
+        </div>
+
+        <label class="check-row">
+          <input id="autoNextCheck" type="checkbox" checked />
+          <span>時間到自動接續下一個倒數項目（會跳過指定時間鬧鐘）</span>
+        </label>
+
+        <div class="sound-panel">
+          <div>
+            <span class="sound-label">🎵 鈴聲</span>
+            <strong id="soundName">系統預設短嗶聲</strong>
+          </div>
+          <div class="sound-actions">
+            <label class="mini-btn file-label" for="soundInput">變更</label>
+            <input id="soundInput" class="hidden-input" type="file" accept="audio/*,.wav,.mp3,.m4a,.ogg" />
+            <button id="testSoundBtn" class="mini-btn" type="button">測試</button>
+            <button id="resetSoundBtn" class="mini-btn warning" type="button">重設</button>
+          </div>
+        </div>
+
+        <button id="notificationBtn" class="notice-btn" type="button">啟用瀏覽器提醒</button>
+        <p class="hint">提醒：部分瀏覽器會在分頁休眠時降低背景計時頻率，正式使用時建議保持頁面開啟。</p>
+      </section>
+
+      <section class="card library-card">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">第一大類</p>
+            <h2>可用項目｜範本庫</h2>
+          </div>
+        </div>
+
+        <div class="tabs" role="tablist" aria-label="項目類型">
+          <button id="countdownTab" class="tab active" type="button" data-type="countdown">⏳ 倒數計時</button>
+          <button id="alarmTab" class="tab" type="button" data-type="alarm">⏰ 指定時間</button>
+        </div>
+
+        <div id="poolList" class="item-list" aria-live="polite"></div>
+
+        <div class="edit-grid">
+          <label>
+            <span>名稱</span>
+            <input id="itemNameInput" type="text" placeholder="例如：工作" />
+          </label>
+          <label>
+            <span id="val1Label">分</span>
+            <input id="val1Input" type="number" min="0" value="25" />
+          </label>
+          <label>
+            <span id="val2Label">秒</span>
+            <input id="val2Input" type="number" min="0" max="59" value="0" />
+          </label>
+        </div>
+
+        <div class="button-grid three">
+          <button id="addPoolBtn" class="success-btn" type="button">新增</button>
+          <button id="editPoolBtn" class="accent-btn" type="button">修改</button>
+          <button id="deletePoolBtn" class="danger-btn" type="button">刪除</button>
+        </div>
+
+        <button id="addToGroupBtn" class="wide-btn" type="button">加入到右側組別 ➜</button>
+      </section>
+
+      <section class="card flow-card">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">第二大類</p>
+            <h2>目前的組別流程</h2>
+          </div>
+        </div>
+
+        <div class="group-row">
+          <select id="groupSelect" aria-label="選擇組別"></select>
+          <button id="createGroupBtn" class="mini-btn" type="button">新增</button>
+          <button id="renameGroupBtn" class="mini-btn" type="button">改名</button>
+          <button id="deleteGroupBtn" class="mini-btn warning" type="button">刪除</button>
+        </div>
+
+        <div id="groupList" class="item-list group-list" aria-live="polite"></div>
+
+        <div class="button-grid three">
+          <button id="moveUpBtn" class="secondary-btn" type="button">⬆ 上移</button>
+          <button id="moveDownBtn" class="secondary-btn" type="button">⬇ 下移</button>
+          <button id="removeFromGroupBtn" class="danger-btn" type="button">從組別移除</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
